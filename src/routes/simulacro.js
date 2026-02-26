@@ -1,5 +1,4 @@
-// Rutas relacionadas con el "simulacro" (migración y consultas)
-// - Aquí se exponen endpoints que usan PostgreSQL y MongoDB según convenga
+// Endpoints del simulacro: migración y consultas (usa PostgreSQL y MongoDB)
 const express = require('express');
 const router = express.Router();
 const path = require('path');

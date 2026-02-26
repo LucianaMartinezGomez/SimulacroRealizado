@@ -1,7 +1,5 @@
-// Servidor principal de la API
-// - Carga variables de entorno desde `.env` (si existe)
-// - Inicializa conexiones a MongoDB y PostgreSQL
-// - Monta rutas y arranca el servidor
+// Servidor principal: arranca la API, carga env y conecta las bases de datos
+// (inicia rutas y escucha en el puerto configurado)
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -10,8 +8,7 @@ const { pool } = require('./config/postgres');
 const initDatabase = require('./config/init_db');
 const simulacroRoutes = require('./routes/simulacro');
 
-// CARGA MANUAL DE VARIABLES desde `.env` (útil en entornos sin `dotenv`)
-// Si existe, parsea el fichero y añade variables a `process.env`.
+// Carga manual de `.env` si existe (añade pares KEY=VALUE a process.env)
 const envPath = path.join(__dirname, '../.env');
 if (fs.existsSync(envPath)) {
     const envConfig = fs.readFileSync(envPath, 'utf-8');

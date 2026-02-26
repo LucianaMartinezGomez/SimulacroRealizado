@@ -1,5 +1,4 @@
-// Helper para conectar a MongoDB usando mongoose
-// - Lee `MONGODB_URI` y `MONGODB_DB` desde variables de entorno
+// Conecta a MongoDB con mongoose usando `MONGODB_URI` y `MONGODB_DB`
 const mongoose = require('mongoose');
 require('dotenv').config();
 

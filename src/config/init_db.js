@@ -1,8 +1,6 @@
 const { pool } = require('./postgres');
 
-// Inicializa el esquema de la base de datos SQL si no existe
-// - Ejecuta varias sentencias CREATE TABLE IF NOT EXISTS
-// - Diseñado para ser idempotente: puede llamarse cada vez al iniciar
+// Crea las tablas SQL necesarias si no existen (idempotente)
 const initDatabase = async () => {
   const queryText = `
     CREATE TABLE IF NOT EXISTS insurance (

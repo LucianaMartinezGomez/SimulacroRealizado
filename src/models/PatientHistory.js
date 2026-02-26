@@ -1,12 +1,10 @@
 const mongoose = require('mongoose');
 
-// Esquema MongoDB para almacenar el historial clínico por paciente
-// - `patientEmail` es único y permite recuperar el documento rápidamente
-// - `appointments` está embebido para lecturas rápidas sin JOINs
+// Modelo Mongoose: historial clínico por paciente (documento identificado por email)
 const PatientHistorySchema = new mongoose.Schema({
   patientEmail: { type: String, unique: true, required: true },
   patientName: String,
-  // Aquí "incrustamos" las citas para que la lectura sea ultra rápida (sin JOINs)
+  // Citas embebidas para lecturas rápidas por paciente
   appointments: [{
     appointmentDate: Date,
     doctorName: String,

@@ -1,5 +1,4 @@
-// Configuración y cliente para PostgreSQL (pg Pool)
-// - Usa `DATABASE_URL` desde variables de entorno
+// Configura cliente PostgreSQL (`pg` Pool) usando `DATABASE_URL`
 const { Pool } = require('pg');
 require('dotenv').config();
 
